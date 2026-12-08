@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Appears after the first screens; the ring fills with page progress (--p set by ScrollFX). */
+/** Appears after the first screens; the ring fills with page progress (set by ScrollFX). */
 export default function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function BackToTop() {
     >
       <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden="true">
         <circle cx="24" cy="24" r="22" fill="none" stroke="rgb(255 255 255 / 0.2)" strokeWidth="2" />
-        <circle cx="24" cy="24" r="22" fill="none" stroke="#e0503a" strokeWidth="2" pathLength={100} strokeDasharray="100" style={{ strokeDashoffset: "calc(100 - var(--p, 0) * 100)" }} />
+        <circle cx="24" cy="24" r="22" fill="none" stroke="#e0503a" strokeWidth="2" pathLength={100} strokeDasharray="100" strokeDashoffset="100" className="bttop-ring" />
       </svg>
       <span aria-hidden="true" className="bttop-arrow text-lg leading-none">↑</span>
     </a>

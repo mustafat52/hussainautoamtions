@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-/** Writes scroll progress (--p) and offset (--sy) to :root and draws the top progress bar. */
+/** Draws scroll progress and pauses animations in sections that are off screen. */
 export default function ScrollFX() {
+  const bar = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const root = document.documentElement;
     let raf = 0;
     const update = () => {
       raf = 0;
-      const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--p", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
-      root.style.setProperty("--sy", String(window.scrollY));
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      // Style only the two elements that need it. A variable on :root restyles the whole page.
+      if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+      const ring = document.querySelector<SVGCircleElement>(".bttop-ring");
+      if (ring) ring.style.strokeDashoffset = String(100 - p * 100);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -19,11 +23,26 @@ export default function ScrollFX() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const off = !e.isIntersecting;
+          e.target.toggleAttribute("data-off", off);
+          e.target.querySelectorAll("svg").forEach((s) => (off || phone ? s.pauseAnimations() : s.unpauseAnimations()));
+        }),
+      { rootMargin: "100px 0px" },
+    );
+    document.querySelectorAll("main > *").forEach((el) => io.observe(el));
+
     return () => {
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
-  return <div className="progress" aria-hidden="true" />;
+
+  return <div ref={bar} className="progress" aria-hidden="true" />;
 }

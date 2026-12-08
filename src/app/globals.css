@@ -262,7 +262,7 @@
   z-index: 60;
   background: var(--color-sun);
   transform-origin: left center;
-  transform: scaleX(var(--p, 0));
+  transform: scaleX(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -419,3 +419,13 @@ details[open] .faq-a { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) bot
 .ca-spin { animation: caSpin 9s linear infinite; }
 @keyframes caSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ca-spin { animation: none !important; } }
+
+/* ---- performance ---- */
+[data-off], [data-off] *, [data-off] *::before, [data-off] *::after { animation-play-state: paused !important; }
+
+/* Phones: drop the costly looping extras. */
+@media (max-width: 767px) {
+  .hs-pk, .hs-ring { display: none; }
+  .hs-orbit, .hs-bar, .bttop-arrow, .btn-primary.shine-auto::after { animation: none; }
+  .drafting { mask-image: none; }
+}

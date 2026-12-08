@@ -20,7 +20,7 @@ const BLOCK = [
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-24 sm:pt-[88px]">
-      <div className="drafting pointer-events-none absolute inset-0 will-change-transform" style={{ transform: "translateY(calc(var(--sy, 0) * 0.18px))" }} aria-hidden="true" />
+      <div className="drafting pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="container-x relative">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">

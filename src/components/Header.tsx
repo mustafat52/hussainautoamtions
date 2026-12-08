@@ -42,7 +42,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-bg/90 backdrop-blur-md" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-bg md:bg-bg/90 md:backdrop-blur-md" />
       <div className="container-x flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-3" aria-label="Hussaini Automations — home">
           <Image src="/assets/logo.png" alt="" width={34} height={37} priority className="h-9 w-auto" />
@@ -77,7 +77,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-bg/95 backdrop-blur-xl md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-bg md:hidden">
           <div className="container-x flex min-h-full flex-col py-6">
             {LINKS.map((l, i) => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="menu-in border-b border-line py-5 font-display text-3xl font-semibold tracking-tight" style={{ animationDelay: `${Math.min(i * 60, 400)}ms` }}>
