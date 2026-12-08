@@ -1,0 +1,9 @@
+export const FAQ: [string, string][] = [
+  ["Do I have to replace the software I already use?", "No. We centralise what makes sense in one system and integrate the specialised tools that are the right answer for the job. The aim is less fragmentation, not removing every external application."],
+  ["We already use tools like Zapier, Make or n8n. Is that a problem?", "Not at all. Those tools are useful, and often the right choice when a requirement fits what they offer. We build custom systems for the cases that need their own architecture, database, business rules and access control, and we connect to your existing tools where it makes sense."],
+  ["What kinds of businesses do you build for?", "Small and medium sized businesses: retailers and wholesalers, hardware and manufacturing businesses, professional service firms, architects and consultants, and clinics and healthcare organisations. Especially teams running on spreadsheets, disconnected software and manual processes."],
+  ["How does a project start?", "With understanding. We learn how your business operates, where the friction is and what you need, then plan the architecture, workflows and modules before building. You can start by telling us about your operations, or just an idea, through the enquiry form."],
+  ["Can you build something that doesn’t exist yet?", "Yes. If your business has a unique idea or requirement, we design and develop a purpose built solution around it instead of asking you to fit a template."],
+  ["What happens after the system goes live?", "We provide ongoing support and keep improving the system as your requirements change."],
+  ["Do you use AI to build software?", "Where it makes sense, yes, alongside other modern tools and automation platforms. AI can assist development, but understanding your business, designing the architecture and taking responsibility for the result is the engineering work, and that stays with us."],
+];

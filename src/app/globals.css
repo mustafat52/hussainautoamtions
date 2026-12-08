@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f1eee8;
+  --color-surface: #fffdf9;
+  --color-surface-2: #e5e1d8;
+  --color-ink: #0e3b38;
+  --color-navy: #0e4f4a;
+  --color-navy-deep: #0a3834;
+  --color-line: rgb(14 59 56 / 0.14);
+  --color-line-strong: rgb(14 59 56 / 0.32);
+  --color-accent: #0e4f4a;
+  --color-accent-soft: rgb(14 79 74 / 0.1);
+  --color-sun: #e0503a;
+  --color-muted: #4c6b67;
+  --color-subtle: #84a09b;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --rust: #b4402c;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sections on the deep-navy ground re-map the same tokens, so every utility adapts. */
+.on-navy {
+  --color-ink: #ffffff;
+  --color-muted: #a9d0cb;
+  --color-subtle: #78a8a1;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-line-strong: rgb(255 255 255 / 0.34);
+  --color-surface: rgb(255 255 255 / 0.04);
+  --btn-bg: var(--color-sun);
+  --btn-fg: var(--color-navy-deep);
+  color: #fff;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    background: var(--color-bg);
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-navy-deep);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .mono-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+  }
+  .h2 {
+    @apply font-display text-balance text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl;
+  }
+  .h2 em, h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.015em; font-size: 1.08em; }
+  .lead {
+    @apply text-pretty text-base leading-relaxed text-muted sm:text-[17px];
+  }
+  .card {
+    @apply border border-line bg-surface;
+  }
+  .btn-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2.5 rounded-[3px] px-6 text-sm font-medium transition-colors duration-200;
+    background: var(--btn-bg, var(--color-ink));
+    color: var(--btn-fg, #fff);
+  }
+  .btn-primary:hover {
+    background: var(--btn-hover, var(--color-sun));
+  }
+  .on-navy .btn-primary:hover {
+    background: #fff;
+  }
+  .btn-secondary {
+    @apply inline-flex h-12 items-center justify-center gap-2.5 rounded-[3px] border border-line-strong px-6 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink;
+  }
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgb(14 59 56 / 0.06) 0 1px, transparent 1px 9px);
+}
+.drafting {
+  background-image:
+    linear-gradient(to right, rgb(14 59 56 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(14 59 56 / 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+/* Hand-drawn underline that draws itself once. */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s 0.7s var(--ease-out-expo) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.7s var(--ease-out-expo),
+      transform 0.7s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .reveal[data-anim="left"] { transform: translateX(-28px); }
+  .js .reveal[data-anim="scale"] { transform: scale(0.94); }
+  /* The wipe clips the children, never the observed element (IntersectionObserver ignores clipped areas). */
+  .js .reveal[data-anim="wipe"] {
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      transform 1s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .reveal[data-anim="wipe"] > * {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .reveal[data-anim="wipe"].in > * { clip-path: inset(-24px -24px -24px -24px); }
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  [class*="animate-[fadeUp"] {
+    animation: none !important;
+  }
+}
+
+
+/* ================= Motion system ================= */
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.2); } 70% { transform: scale(1.18); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes bob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, -3px); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes runner { 0% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } 100% { transform: translateX(calc(100cqw - 9px)); opacity: 0; } }
+@keyframes menuUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes loadbar { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes tabtick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Entrance effects wait for the nearest ".in" ancestor (set by <Reveal>), or ".run" for always-on containers. */
+.js .fx-up, .js .fx-left, .js .fx-pop, .js .fx-grow-x, .js .fx-grow-y, .js .fx-draw {
+  animation-duration: 0.8s;
+  animation-timing-function: var(--ease-out-expo);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+  animation-delay: var(--d, 0ms);
+}
+.js .fx-up { animation-name: fadeUp; }
+.js .fx-left { animation-name: slideLeft; }
+.js .fx-pop { animation-name: pop; animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+.js .fx-grow-x { animation-name: growX; transform-origin: left center; animation-duration: 1.1s; }
+.js .fx-grow-y { animation-name: growY; transform-origin: center bottom; transform-box: fill-box; animation-duration: 0.9s; }
+.js .fx-draw { animation-name: draw; stroke-dasharray: 1; stroke-dashoffset: 1; animation-duration: 1.4s; }
+.js .in .fx-up, .js .in .fx-left, .js .in .fx-pop, .js .in .fx-grow-x, .js .in .fx-grow-y, .js .in .fx-draw,
+.js .run .fx-up, .js .run .fx-left, .js .run .fx-pop, .js .run .fx-grow-x, .js .run .fx-grow-y, .js .run .fx-draw {
+  animation-play-state: running;
+}
+
+/* Always-on ambient motion */
+.flow { stroke-dasharray: 4 4; animation: flow 1.6s linear infinite; }
+.ping { animation: ping 2s ease-out infinite; }
+.bob { animation: bob 4.5s ease-in-out infinite; }
+.blink { animation: blink 1.8s ease-in-out infinite; }
+.nudge { animation: nudge 1.8s ease-in-out infinite; }
+.pulse-box { animation: blink 2.4s ease-in-out infinite; }
+
+/* Hand-ruled lines that draw themselves when their section enters view */
+.draw-rule { position: relative; }
+.draw-rule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-ink);
+  transform-origin: left center;
+}
+.js .draw-rule::before { transform: scaleX(0); transition: transform 1.2s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+.js .draw-rule.in::before { transform: scaleX(1); }
+
+/* Hero headline: lines rise out of a mask */
+.mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.mask > span { display: block; animation: rise 1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+
+/* Section label dot pops in */
+.label-dot { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s; }
+.js .reveal:not(.in) .label-dot { transform: scale(0); }
+
+/* Buttons */
+.arrow { display: inline-block; transition: transform 0.25s var(--ease-out-expo); }
+.btn-primary:hover .arrow, .btn-secondary:hover .arrow { transform: translateX(5px); }
+.btn-primary:active, .btn-secondary:active { transform: translateY(1px); }
+
+/* Underline-style inputs: orange line grows from the left on focus */
+.field {
+  background-image: linear-gradient(var(--color-sun), var(--color-sun));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+  transition: background-size 0.45s var(--ease-out-expo), border-color 0.2s;
+}
+.field:focus { background-size: 100% 2px; }
+
+/* Ticker band */
+.ticker { animation: ticker 40s linear infinite; }
+.ticker-wrap:hover .ticker { animation-play-state: paused; }
+
+/* Scroll progress */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  background: var(--color-sun);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="fx-"], .flow, .ping, .bob, .blink, .nudge, .pulse-box, .mask > span, .ticker {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .js .fx-draw { stroke-dashoffset: 0; }
+  .js .draw-rule::before { transform: scaleX(1); transition: none; }
+  .packets, .progress { display: none; }
+  .ticker { flex-wrap: wrap; justify-content: center; width: auto; }
+  .ticker [aria-hidden="true"] { display: none; }
+}
+
+.draw-rule.thin::before { height: 1px; background: var(--color-line-strong); }
+.ink-hover { transition: background-color 0.3s, padding 0.3s var(--ease-out-expo); }
+
+.runner { animation: runner 7s cubic-bezier(0.22, 1, 0.36, 1) 2.2s infinite both; }
+.menu-in { animation: menuUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.loadbar { animation: loadbar 1.1s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+/* Tagline reveal: words go from muted to full colour as they cross the trigger line */
+.js .tag-word { color: color-mix(in srgb, var(--color-ink) 28%, transparent); transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.js .tag-word.lit { color: var(--color-ink); }
+
+/* FAQ */
+details[open] .faq-a { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .runner, .menu-in, .loadbar { animation: none !important; }
+  .runner { display: none; }
+  .js .tag-word { color: var(--color-ink); transition: none; }
+}
+
+/* ---- reading aids ---- */
+.cf-bar { transform-origin: left; animation: cfFill 5.2s linear both; }
+@keyframes cfFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* clause tiles: title always visible, detail opens on hover/focus; always open on touch */
+.clause-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s; }
+.clause:hover .clause-body, .clause:focus-visible .clause-body, .clause:focus-within .clause-body { grid-template-rows: 1fr; opacity: 1; }
+@media (hover: none) { .clause-body { grid-template-rows: 1fr; opacity: 1; } }
+
+/* marker highlight that sweeps in behind a key phrase */
+.mark { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-sun) 38%, transparent) 62%) no-repeat left / 0% 100%; transition: background-size 1.1s 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.in .mark, .run .mark { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .cf-bar { animation: none; } .mark { background-size: 100% 100%; transition: none; } .clause-body { grid-template-rows: 1fr; opacity: 1; transition: none; } }
+
+/* ---- final polish ---- */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%); background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.3) 50%, transparent 62%); }
+.btn-primary:hover::after { transform: translateX(130%); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.btn-primary.shine-auto::after { animation: shine 5.5s 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes shine { 0%, 62% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+
+/* process stations fill in as the line reaches them */
+.proc-node { transition: background-color 0.4s var(--d2, 0ms), box-shadow 0.6s var(--d2, 0ms); }
+.js .reveal.in .proc-node { background-color: var(--color-ink); box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-sun) 0%, transparent); animation: nodePing 0.9s var(--d2, 0ms) 1 both; }
+.group:hover .proc-node, .js .reveal.in.group:hover .proc-node { background-color: var(--color-sun); transition-delay: 0ms; }
+@keyframes nodePing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-sun) 70%, transparent); } 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-sun) 0%, transparent); } }
+
+/* footer links: underline sweeps in */
+.ulink { background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px; transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s; }
+.ulink:hover { background-size: 100% 1px; }
+
+/* back-to-top arrow nudges */
+.bttop-arrow { animation: bttop 2.4s ease-in-out infinite; }
+@keyframes bttop { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after, .btn-primary.shine-auto::after, .bttop-arrow { animation: none; }
+  .js .reveal.in .proc-node { animation: none; }
+}
+
+/* engineering stack */
+.stack-layer { border-color: var(--color-line); color: var(--color-ink); background: transparent; transition: border-color 0.3s, color 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.stack-layer .stack-fill { transform: scaleX(0); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); z-index: 0; }
+.stack-layer[data-built="true"] { border-color: color-mix(in srgb, var(--color-sun) 55%, transparent); }
+.stack-layer[data-on="true"] { color: var(--color-navy-deep); border-color: var(--color-sun); transform: translateX(6px); }
+.stack-layer[data-on="true"] .stack-fill { transform: scaleX(1); }
+.stack-layer > span:not(.stack-fill) { position: relative; z-index: 1; }
+.js .reveal:not(.in) .stack-layer, .js .stack-layer { animation: stackRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both paused; }
+.js .reveal.in .stack-layer, .js .in .stack-layer { animation-play-state: running; }
+@keyframes stackRise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+.cf-bar-4 { animation: cfFill 4.2s linear both; }
+@media (prefers-reduced-motion: reduce) { .js .stack-layer { animation: none; } .cf-bar-4 { animation: none; } .stack-layer, .stack-layer .stack-fill { transition: none; } }
+
+/* ---- hero system animation (14s loop: scatter → assemble → flow → scatter) ---- */
+.hs-tile { animation: hsTile 14s infinite both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes hsTile {
+  0%, 5% { translate: var(--cx) var(--cy); rotate: var(--cr); opacity: 0.8; animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1); }
+  30%, 80% { translate: 0 0; rotate: 0deg; opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  100% { translate: var(--cx) var(--cy); rotate: var(--cr); opacity: 0.8; }
+}
+.hs-line { stroke-dasharray: 1; animation: hsLine 14s infinite both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes hsLine { 0%, 26% { stroke-dashoffset: 1; opacity: 0; } 36%, 80% { stroke-dashoffset: 0; opacity: 0.9; } 88%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+.hs-pk { animation: hsFade 14s infinite both; }
+@keyframes hsFade { 0%, 34% { opacity: 0; } 42%, 78% { opacity: 1; } 85%, 100% { opacity: 0; } }
+.hs-hub { animation: hsHub 14s infinite both; }
+@keyframes hsHub { 0%, 20% { scale: 0.9; opacity: 0.55; } 32% { scale: 1.07; opacity: 1; } 38%, 80% { scale: 1; opacity: 1; } 92%, 100% { scale: 0.9; opacity: 0.55; } }
+.hs-ring { animation: hsRing 2.4s ease-out infinite; }
+@keyframes hsRing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.9); opacity: 0; } }
+.hs-bar { transform-origin: bottom; animation: hsBar 1.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 160ms); }
+@keyframes hsBar { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+.hs-dot { animation: hsDot 14s infinite both; }
+@keyframes hsDot { 0%, 28% { background: var(--rust); } 36%, 80% { background: var(--color-sun); } 90%, 100% { background: var(--rust); } }
+.hs-orbit { animation: hsSpin 70s linear infinite; }
+@keyframes hsSpin { to { transform: rotate(360deg); } }
+.hs-a { animation: hsA 14s infinite both; }
+.hs-b { animation: hsB 14s infinite both; }
+@keyframes hsA { 0%, 24% { opacity: 1; } 32%, 84% { opacity: 0; } 92%, 100% { opacity: 1; } }
+@keyframes hsB { 0%, 28% { opacity: 0; } 36%, 80% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hs-tile, .hs-line, .hs-pk, .hs-hub, .hs-ring, .hs-bar, .hs-dot, .hs-orbit, .hs-a, .hs-b { animation: none !important; }
+  .hs-a, .hs-ring { display: none; }
+  .hs-b { opacity: 1; }
+  .hs-line { stroke-dashoffset: 0; opacity: 0.9; }
+  .hs-tile, .hs-hub { translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
+}
+
+
+
+/* ---- tagline story ---- */
+.js .tg-chip { animation: tgChip 1.1s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d, 0ms) both paused; }
+.js .run .tg-chip { animation-play-state: running; }
+@keyframes tgChip { from { opacity: 0; translate: var(--cx) var(--cy); rotate: var(--cr); } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+.js .tg-dim { animation: tgDim 0.9s ease var(--d, 0ms) both paused; }
+.js .run .tg-dim { animation-play-state: running; }
+@keyframes tgDim { to { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .tg-chip { animation: none !important; } .tg-dim { animation: none !important; opacity: 0.55; } }
+
+/* ---- fit statement ---- */
+.fs-slot { stroke: var(--rust); }
+.js .run .fs-slot { animation: fsStroke 0.6s ease 2.6s both; }
+@keyframes fsStroke { to { stroke: var(--color-ink); } }
+.js .fs-biz { animation: fsEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both paused, fsShake 0.5s ease-in-out 1.1s 3 forwards paused; }
+.js .run .fs-biz { animation-play-state: running; }
+@keyframes fsEnter { from { opacity: 0; translate: -70px 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fsShake { 0%, 100% { translate: 0 0; } 25% { translate: -5px 2px; } 50% { translate: 5px -2px; } 75% { translate: -3px -1px; } }
+.js .fs-x { opacity: 0; animation: fsX 1.4s ease 1.3s both paused; }
+.js .run .fs-x { animation-play-state: running; }
+@keyframes fsX { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fs-slot, .fs-biz, .fs-x { animation: none !important; } .fs-slot { stroke: var(--color-ink); } .fs-x { opacity: 0; } }
+
+/* ---- case artwork ---- */
+.ca-scan { animation: caScan 4.5s ease-in-out infinite alternate; }
+@keyframes caScan { from { transform: translateX(0); } to { transform: translateX(172px); } }
+.ca-scanv { animation: caScanV 3.2s ease-in-out infinite alternate; }
+@keyframes caScanV { from { transform: translateY(0); } to { transform: translateY(92px); } }
+.ca-dot { animation: caDot 1.2s ease-in-out infinite; }
+@keyframes caDot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ca-scan, .ca-scanv, .ca-dot { animation: none !important; } .ca-scan, .ca-scanv { display: none; } }
+.ca-spin { animation: caSpin 9s linear infinite; }
+@keyframes caSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ca-spin { animation: none !important; } }
