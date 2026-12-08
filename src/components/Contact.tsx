@@ -5,7 +5,7 @@ import { SITE, whatsappUrl } from "@/lib/site";
 export default function Contact() {
   return (
     <section id="contact" className="on-navy bg-navy-deep">
-      <div className="container-x grid grid-cols-1 gap-14 py-24 sm:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+      <div className="container-x grid grid-cols-1 gap-14 py-16 sm:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <Reveal>
           <p className="mono-label flex items-center gap-2.5">
             <span className="label-dot h-2 w-2 bg-sun" aria-hidden="true" />

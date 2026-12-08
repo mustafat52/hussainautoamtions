@@ -25,7 +25,7 @@ export default function Section({
   const ground = tone === "navy" ? "on-navy bg-navy" : tone === "white" ? "bg-surface" : "";
   return (
     <section id={id} className={`relative ${ground} ${className}`}>
-      <div className="container-x py-24 sm:py-32">
+      <div className="container-x py-16 sm:py-32">
         <div className="grid gap-8 lg:grid-cols-[168px_minmax(0,1fr)] lg:gap-12">
           <Reveal>
             <p className="mono-label flex items-center gap-2.5 lg:pt-4">

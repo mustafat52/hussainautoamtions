@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import MobileMore from "./MobileMore";
 
 const TYPES: [string, string][] = [
   ["Retail & wholesale", "Stock, billing, customers, staff access"],
@@ -45,7 +46,7 @@ export default function Fit() {
       title={<>Is a <em>custom system</em> right for your business?</>}
       intro="Usually it’s owners, directors and operations heads who are tired of working around their software and want it to work around them."
     >
-      <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+      <div className="mt-10 grid gap-12 sm:mt-14 sm:gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <div>
           <p className="mono-label">Tick what sounds familiar</p>
           <ul className="mt-4 border-t-2 border-ink">
@@ -93,18 +94,20 @@ export default function Fit() {
 
         <div>
           <p className="mono-label">Businesses we build for</p>
-          <ul className="mt-4 grid gap-px border border-line bg-line sm:grid-cols-2">
-            {TYPES.map(([t, d], i) => (
-              <Reveal as="li" key={t} anim="scale" delay={i * 70} className="group bg-bg p-5 transition-colors duration-300 hover:bg-surface">
-                <p className="font-mono text-[11px] text-sun">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight transition-transform duration-300 group-hover:translate-x-1">{t}</h3>
-                <p className="mt-1.5 text-[13px] leading-snug text-muted">{d}</p>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm leading-relaxed text-muted">
-            Don’t see your type? If your work runs on processes, records and people, it probably fits.
-          </p>
+          <MobileMore label={`See all ${TYPES.length} business types`} hideLabel="Hide business types" className="mt-4">
+            <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
+              {TYPES.map(([t, d], i) => (
+                <Reveal as="li" key={t} anim="scale" delay={i * 70} className="group bg-bg p-5 transition-colors duration-300 hover:bg-surface">
+                  <p className="font-mono text-[11px] text-sun">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight transition-transform duration-300 group-hover:translate-x-1">{t}</h3>
+                  <p className="mt-1.5 text-[13px] leading-snug text-muted">{d}</p>
+                </Reveal>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm leading-relaxed text-muted">
+              Don’t see your type? If your work runs on processes, records and people, it probably fits.
+            </p>
+          </MobileMore>
           <div className="mt-8 border-l-2 border-ink pl-5">
             <p className="font-display text-lg font-semibold tracking-tight">Not the right time?</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">

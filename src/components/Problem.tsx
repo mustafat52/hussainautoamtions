@@ -1,5 +1,6 @@
 import Section from "./Section";
 import Reveal from "./Reveal";
+import MobileMore from "./MobileMore";
 
 const BEFORE = ["Multiple disconnected applications", "Scattered spreadsheets", "Repetitive data entry", "Disconnected reporting", "Limited operational visibility"];
 const AFTER = ["One unified business environment", "Centralised information", "Connected modules", "Streamlined workflows", "Better management visibility"];
@@ -120,12 +121,14 @@ export default function Problem() {
         </ul>
       </Reveal>
 
-      <Reveal anim="scale" className="mt-14 grid border border-line-strong md:grid-cols-2 md:divide-x md:divide-line-strong" delay={80}>
-        <Panel kind="before" />
-        <Panel kind="after" />
-      </Reveal>
+      <MobileMore label="See before & after" hideLabel="Hide before & after" className="mt-8 md:mt-0">
+        <Reveal anim="scale" className="mt-6 grid border border-line-strong md:mt-14 md:grid-cols-2 md:divide-x md:divide-line-strong" delay={80}>
+          <Panel kind="before" />
+          <Panel kind="after" />
+        </Reveal>
+      </MobileMore>
 
-      <Reveal className="mt-14">
+      <Reveal className="mt-10 sm:mt-14">
         <p className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
           Less fragmentation. <span className="underline decoration-sun decoration-[3px] underline-offset-[6px]">More control.</span>
         </p>

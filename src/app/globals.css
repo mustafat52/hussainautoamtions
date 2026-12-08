@@ -429,3 +429,22 @@ details[open] .faq-a { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) bot
   .hs-orbit, .hs-bar, .bttop-arrow, .btn-primary.shine-auto::after { animation: none; }
   .drafting { mask-image: none; }
 }
+
+/* ---- mobile "show more" folds (see components/MobileMore.tsx) ---- */
+@media (max-width: 767px) {
+  .mm-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.5s var(--ease-out-expo), visibility 0s linear 0.5s;
+  }
+  .mm[data-open="true"] > .mm-body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.5s var(--ease-out-expo), visibility 0s;
+  }
+  .mm-inner { min-height: 0; overflow: hidden; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .mm-body, .mm[data-open="true"] > .mm-body { transition: none; }
+}

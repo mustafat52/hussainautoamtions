@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import UiFrame, { Pill } from "./visuals/UiFrame";
+import MobileMore from "./MobileMore";
 
 const Bar = ({ w, o = 1 }: { w: string; o?: number }) => (
   <span className="block h-1.5 rounded-[1px] bg-ink/[0.12]" style={{ width: w, opacity: o }} />
@@ -142,7 +143,7 @@ export default function ServicesExplorer() {
   };
 
   return (
-    <div ref={root} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+    <div ref={root} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className="mt-10 grid grid-cols-1 gap-10 sm:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
       <div role="tablist" aria-label="Services" aria-orientation="vertical" className="border-t-2 border-ink">
         {SERVICES.map((s, n) => {
           const on = n === i;
@@ -177,7 +178,7 @@ export default function ServicesExplorer() {
                       ))}
                     </ul>
                   )}
-                  <div className="mt-6 lg:hidden"><Preview s={cur} /></div>
+                  <div className="mt-6 lg:hidden"><MobileMore label="Show interface preview" hideLabel="Hide preview"><Preview s={cur} /></MobileMore></div>
                 </div>
               )}
             </div>

@@ -1,6 +1,7 @@
 import Section from "./Section";
 import Reveal from "./Reveal";
 import FitStatement from "./FitStatement";
+import MobileMore from "./MobileMore";
 import type { ReactNode } from "react";
 
 const S = "#e0503a";
@@ -61,6 +62,21 @@ const PRINCIPLES = [
   { key: "data", title: "Data into intelligence.", body: "Business data should become useful. We transform operational information into dashboards, reports, analytics and management visibility." },
 ];
 
+function Principle({ p, i }: { p: (typeof PRINCIPLES)[number]; i: number }) {
+  return (
+    <Reveal as="li" anim="left" delay={(i % 2) * 60} className="draw-rule thin group grid items-center gap-6 py-9 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_150px] md:gap-10">
+      <div className="flex items-baseline gap-4">
+        <span className="font-mono text-xs text-sun">{String(i + 1).padStart(2, "0")}</span>
+        <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1.5 sm:text-[1.7rem]">{p.title}</h3>
+      </div>
+      <p className="text-[15px] leading-relaxed text-muted">{p.body}</p>
+      <svg viewBox="0 0 200 110" className="hidden h-24 w-full md:block" role="img" aria-label={p.title}>
+        {art[p.key]}
+      </svg>
+    </Reveal>
+  );
+}
+
 export default function Philosophy() {
   return (
     <Section
@@ -70,20 +86,18 @@ export default function Philosophy() {
       title={<span className="sr-only">We don’t make your business fit the software. We make the software fit your business.</span>}
     >
       <FitStatement />
-      <ol className="mt-14 border-t-2 border-b border-ink border-b-line">
-        {PRINCIPLES.map((p, i) => (
-          <Reveal as="li" key={p.key} anim="left" delay={i * 60} className="draw-rule thin group grid items-center gap-6 py-9 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_150px] md:gap-10">
-            <div className="flex items-baseline gap-4">
-              <span className="font-mono text-xs text-sun">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1.5 sm:text-[1.7rem]">{p.title}</h3>
-            </div>
-            <p className="text-[15px] leading-relaxed text-muted">{p.body}</p>
-            <svg viewBox="0 0 200 110" className="hidden h-24 w-full md:block" role="img" aria-label={p.title}>
-              {art[p.key]}
-            </svg>
-          </Reveal>
+      <ol className="mt-10 border-t-2 border-ink sm:mt-14">
+        {PRINCIPLES.slice(0, 2).map((p, i) => (
+          <Principle key={p.key} p={p} i={i} />
         ))}
       </ol>
+      <MobileMore label="2 more principles" hideLabel="Hide principles" className="mt-2 md:mt-0">
+        <ol start={3} className="border-b border-b-line">
+          {PRINCIPLES.slice(2).map((p, i) => (
+            <Principle key={p.key} p={p} i={i + 2} />
+          ))}
+        </ol>
+      </MobileMore>
     </Section>
   );
 }

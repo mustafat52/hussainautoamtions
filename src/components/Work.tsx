@@ -2,6 +2,7 @@ import Section from "./Section";
 import Reveal from "./Reveal";
 import CaseFlow from "./CaseFlow";
 import CaseArt from "./CaseArt";
+import MobileMore from "./MobileMore";
 import { CASE_STUDIES, type CaseStudy } from "@/content/case-studies";
 import { loadManagedProjects, type ManagedProject } from "@/lib/projects";
 
@@ -17,7 +18,7 @@ function Cover({ image, alt }: { image?: string; alt: string }) {
 
 function Row({ index, client, subtitle, image, children, note, sector, art }: { index: string; client: string; subtitle?: string; image?: string; children: React.ReactNode; note?: string; sector?: string; art?: string }) {
   return (
-    <Reveal as="article" className="draw-rule group grid gap-8 py-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-14">
+    <Reveal as="article" className="draw-rule group grid gap-6 py-8 sm:gap-8 sm:py-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-14">
       <header>
         <p className="mono-label flex items-center gap-2">
           <span className="text-sun">{index}</span>
@@ -39,8 +40,8 @@ function CaseRow({ cs, image }: { cs: CaseStudy; image?: string }) {
         <div className="grid gap-8">
           <CaseFlow problem={cs.problem} solution={cs.solution} outcome={cs.outcome} />
           {cs.capabilities.length > 0 && (
-            <div>
-              <p className="mono-label">What we built</p>
+            <MobileMore label={`See what we built (${cs.capabilities.length})`} hideLabel="Hide details">
+              <p className="mono-label mt-5 md:mt-0">What we built</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {cs.capabilities.map((c, i) => (
                   <li key={c} className="fx-pop border border-line-strong px-3 py-1.5 text-[13px] text-ink/90 transition-colors duration-300 hover:border-sun hover:bg-sun/10" style={{ "--d": `${300 + i * 70}ms` } as React.CSSProperties}>
@@ -48,7 +49,7 @@ function CaseRow({ cs, image }: { cs: CaseStudy; image?: string }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </MobileMore>
           )}
         </div>
     </Row>
@@ -76,6 +77,9 @@ export default function Work() {
   const matched = new Set(CASE_STUDIES.map((c) => c.match).filter(Boolean));
   const extra = managed.filter((p) => !matched.has(p.name));
 
+  const SHOWN = 2;
+  const more = CASE_STUDIES.length - SHOWN + extra.length;
+
   return (
     <Section
       id="work"
@@ -84,14 +88,19 @@ export default function Work() {
       title={<>Real businesses. Real problems. <em>Purpose-built systems.</em></>}
       intro="Systems we’ve designed and built for businesses that needed software shaped around how they operate."
     >
-      <div className="mt-14">
-        {CASE_STUDIES.map((cs) => (
+      <div className="mt-10 sm:mt-14">
+        {CASE_STUDIES.slice(0, SHOWN).map((cs) => (
           <CaseRow key={cs.id} cs={cs} image={cs.noCover ? undefined : managed.find((p) => p.name === cs.match)?.image || undefined} />
         ))}
-        {extra.map((p, i) => (
-          <ManagedRow key={p.name} p={p} n={CASE_STUDIES.length + i + 1} />
-        ))}
-        <div className="h-[2px] bg-ink" />
+        <MobileMore label={`View ${more} more projects`} hideLabel="Hide projects" className="mt-2 md:mt-0">
+          {CASE_STUDIES.slice(SHOWN).map((cs) => (
+            <CaseRow key={cs.id} cs={cs} image={cs.noCover ? undefined : managed.find((p) => p.name === cs.match)?.image || undefined} />
+          ))}
+          {extra.map((p, i) => (
+            <ManagedRow key={p.name} p={p} n={CASE_STUDIES.length + i + 1} />
+          ))}
+        </MobileMore>
+        <div className="mt-6 h-[2px] bg-ink md:mt-0" />
       </div>
     </Section>
   );
