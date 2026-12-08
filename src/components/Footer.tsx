@@ -25,13 +25,13 @@ export default function Footer() {
               turn it into insight.
             </p>
           </div>
-          <nav aria-label="Footer" className="flex flex-col gap-3 text-sm">
+          <nav aria-label="Footer" className="flex flex-col items-start gap-1 text-sm">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="ulink text-muted transition-colors hover:text-ink">
+              <a key={l.href} href={l.href} className="ulink py-2 text-muted transition-colors hover:text-ink">
                 {l.label}
               </a>
             ))}
-            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="ulink text-muted transition-colors hover:text-ink">
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="ulink py-2 text-muted transition-colors hover:text-ink">
               Instagram · @{SITE.instagramHandle}
             </a>
           </nav>

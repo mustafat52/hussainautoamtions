@@ -9,7 +9,7 @@ const Bar = ({ w, o = 1 }: { w: string; o?: number }) => (
 
 const visuals: Record<string, ReactNode> = {
   bms: (
-    <div className="grid grid-cols-[84px_1fr] text-[10px]">
+    <div className="grid grid-cols-[84px_minmax(0,1fr)] text-[10px]">
       <div className="space-y-1 border-r border-line bg-surface/60 p-2.5 text-muted">
         {["Inventory", "Sales", "Purchases", "Employees", "Customers", "Billing"].map((m, i) => (
           <p key={m} className={`rounded px-1.5 py-1 ${i === 1 ? "bg-ink/[0.07] text-ink" : ""}`}>{m}</p>
@@ -22,7 +22,7 @@ const visuals: Record<string, ReactNode> = {
         </div>
         {[["SO-2041", "Paid", "ok"], ["SO-2040", "Pending", "warn"], ["SO-2039", "Paid", "ok"]].map(([id, s, t], i) => (
           <div key={id} className="fx-left flex items-center justify-between border-t border-line py-1.5" style={{ "--d": `${150 + i * 140}ms` } as React.CSSProperties}>
-            <span className="font-mono text-subtle">{id}</span>
+            <span className="whitespace-nowrap font-mono text-subtle">{id}</span>
             <Bar w="46px" />
             <Pill tone={t as "ok" | "warn"}>{s}</Pill>
           </div>
@@ -142,7 +142,7 @@ export default function ServicesExplorer() {
   };
 
   return (
-    <div ref={root} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+    <div ref={root} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
       <div role="tablist" aria-label="Services" aria-orientation="vertical" className="border-t-2 border-ink">
         {SERVICES.map((s, n) => {
           const on = n === i;
@@ -168,7 +168,7 @@ export default function ServicesExplorer() {
                 <span className={`font-display text-xl font-semibold leading-snug tracking-tight transition-colors sm:text-2xl ${on ? "text-ink" : "text-ink/55 group-hover:text-ink"}`}>{s.title}</span>
               </button>
               {on && (
-                <div className="pb-6 pl-[3.25rem] pr-2" role="tabpanel" id="svc-panel" aria-labelledby={`svc-tab-${s.key}`}>
+                <div className="pb-6 pl-4 pr-0 sm:pl-[3.25rem] sm:pr-2" role="tabpanel" id="svc-panel" aria-labelledby={`svc-tab-${s.key}`}>
                   <p className="text-[15px] leading-relaxed text-muted">{s.body}</p>
                   {s.points.length > 0 && (
                     <ul className="mt-4 space-y-1.5 text-sm text-ink/85">
@@ -197,10 +197,10 @@ export default function ServicesExplorer() {
 function Preview({ s }: { s: (typeof SERVICES)[number] }) {
   return (
     <figure>
-      <div className="hatch border border-line p-5 sm:p-8">
+      <div className="hatch border border-line p-3 sm:p-8">
         <div key={s.key} className="run animate-[fadeUp_0.5s_var(--ease-out-expo)_both]">
           <UiFrame title={s.frame}>
-            <div className="min-h-[190px] [zoom:1.12] sm:[zoom:1.3]">{visuals[s.key]}</div>
+            <div className="min-h-[190px] sm:[zoom:1.3]">{visuals[s.key]}</div>
           </UiFrame>
         </div>
       </div>

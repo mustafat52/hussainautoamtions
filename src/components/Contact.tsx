@@ -5,7 +5,7 @@ import { SITE, whatsappUrl } from "@/lib/site";
 export default function Contact() {
   return (
     <section id="contact" className="on-navy bg-navy-deep">
-      <div className="container-x grid gap-14 py-24 sm:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+      <div className="container-x grid grid-cols-1 gap-14 py-24 sm:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <Reveal>
           <p className="mono-label flex items-center gap-2.5">
             <span className="label-dot h-2 w-2 bg-sun" aria-hidden="true" />
@@ -25,14 +25,14 @@ export default function Contact() {
             </a>
           </div>
           <dl className="mt-12 divide-y divide-line border-y border-line text-[15px]">
-            <div className="flex gap-6 py-4">
+            <div className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
               <dt className="mono-label w-24 shrink-0 pt-0.5">Email</dt>
-              <dd><a className="hover:text-sun" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+              <dd className="min-w-0 break-words"><a className="inline-block py-1 hover:text-sun" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
             </div>
-            <div className="flex gap-6 py-4">
+            <div className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
               <dt className="mono-label w-24 shrink-0 pt-0.5">WhatsApp</dt>
-              <dd>
-                <a className="hover:text-sun" href={whatsappUrl("Hi, I’d like to discuss a project.")} target="_blank" rel="noopener noreferrer">
+              <dd className="min-w-0 break-words">
+                <a className="inline-block py-1 hover:text-sun" href={whatsappUrl("Hi, I’d like to discuss a project.")} target="_blank" rel="noopener noreferrer">
                   +{SITE.whatsappNumber.replace(/^(\d{2})(\d{5})(\d{5})$/, "$1 $2 $3")}
                 </a>
               </dd>
@@ -41,7 +41,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal anim="left" delay={100}>
-          <div id="enquiry-form" className="scroll-mt-24 border border-line-strong p-6 sm:p-9">
+          <div id="enquiry-form" className="scroll-mt-24 border border-line-strong p-5 sm:p-9">
             <EnquiryForm />
           </div>
         </Reveal>

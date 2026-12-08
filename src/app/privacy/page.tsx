@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const SECTIONS: [string, string[]][] = [
   ["What we collect", ["When you send an enquiry we receive the details you type into the form: your name, business name, email address or phone number, a description of your business, the problem you want to solve, and any additional details you choose to add.", "If you message us on WhatsApp or email instead, we receive what you send us."]],
-  ["How we use it", ["We use these details only to respond to your enquiry and to discuss your project. We do not sell them.", "The form sends your enquiry to us by email through an email delivery service."]],
+  ["How we use it", ["We use these details only to respond to your enquiry and to discuss your project. We do not sell them.", "The form opens WhatsApp with your details filled in. They are sent to us only when you press send there."]],
   ["Cookies and tracking", ["This website does not use advertising or tracking cookies."]],
   ["Your choices", [`To ask what we hold about you, or to have it deleted, email ${SITE.email}.`]],
 ];

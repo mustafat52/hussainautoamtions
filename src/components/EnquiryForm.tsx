@@ -2,9 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { LIMITS, validateEnquiry, type EnquiryErrors, type EnquiryInput } from "@/lib/enquiry";
-import { SITE, whatsappUrl } from "@/lib/site";
-
-type Status = "idle" | "submitting" | "success" | "error";
+import { whatsappUrl } from "@/lib/site";
 
 const inputCls =
   "field w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-3 text-base text-ink placeholder:text-subtle transition-colors focus:border-sun focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-[#ff9b9b]";
@@ -12,63 +10,38 @@ const inputCls =
 export default function EnquiryForm() {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<Status>("idle");
+  const [sentUrl, setSentUrl] = useState("");
   const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [serverError, setServerError] = useState("");
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
-    const fd = new FormData(e.currentTarget);
-    const payload = Object.fromEntries(fd.entries());
-    const { errors: clientErrors } = validateEnquiry(payload);
-    setErrors(clientErrors);
-    setServerError("");
-    const firstBad = Object.keys(clientErrors)[0];
+    const payload = Object.fromEntries(new FormData(e.currentTarget).entries());
+    // Honeypot: real visitors never fill this.
+    if (payload.website) return;
+    const { values, errors: found } = validateEnquiry(payload);
+    setErrors(found);
+    const firstBad = Object.keys(found)[0];
     if (firstBad) {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstBad}"]`)?.focus();
       return;
     }
 
-    setStatus("submitting");
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setStatus("success");
-        formRef.current?.reset();
-        return;
-      }
-      if (data.errors) setErrors(data.errors);
-      setServerError(data.error ?? (data.errors ? "Please check the highlighted fields." : "Something went wrong. Please try again."));
-      setStatus("error");
-    } catch {
-      setServerError("We couldn’t reach the server. Check your connection and try again, or message us directly.");
-      setStatus("error");
-    }
-  }
+    const message = [
+      "*New project enquiry*",
+      `*Name:* ${values.name}`,
+      `*Business:* ${values.business}`,
+      `*Contact:* ${values.contact}`,
+      `*What the business does:*\n${values.about}`,
+      `*Problem to solve:*\n${values.problem}`,
+      values.details && `*Additional details:*\n${values.details}`,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
 
-  if (status === "success") {
-    return (
-      <div role="status" className="flex flex-col items-start border border-line-strong p-8 sm:p-10">
-        <span className="grid h-11 w-11 place-items-center bg-sun text-navy-deep">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 10.5l4 4 8-9" />
-          </svg>
-        </span>
-        <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight">Thank you — we’ve got it.</h3>
-        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
-          We’ll read through your details and get back to you to explore how a custom system could work for your business.
-        </p>
-        <button type="button" onClick={() => setStatus("idle")} className="btn-secondary mt-8">
-          Send another enquiry
-        </button>
-      </div>
-    );
+    const url = whatsappUrl(message);
+    setSentUrl(url);
+    // Must run directly inside the submit event, or mobile browsers block it.
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   const field = (name: keyof EnquiryInput, label: string, opts: { required?: boolean; hint?: string } = {}) => {
@@ -103,8 +76,22 @@ export default function EnquiryForm() {
   });
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative space-y-7" aria-busy={status === "submitting"}>
-      {status === "submitting" && <span aria-hidden="true" className="absolute -top-6 inset-x-0 h-0.5 overflow-hidden sm:-top-9"><span className="loadbar block h-full w-full bg-sun" /></span>}
+    <>
+    {sentUrl && (
+      <div role="status" className="flex flex-col items-start">
+        <h3 className="font-display text-3xl font-semibold tracking-tight">One last step: press send.</h3>
+        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
+          Your enquiry is filled in on WhatsApp. It reaches us only after you press send there.
+        </p>
+        <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8 w-full sm:w-auto">
+          Open WhatsApp
+        </a>
+        <button type="button" onClick={() => setSentUrl("")} className="btn-secondary mt-3 w-full sm:w-auto">
+          Edit enquiry
+        </button>
+      </div>
+    )}
+    <form ref={formRef} onSubmit={onSubmit} noValidate className={sentUrl ? "hidden" : "relative space-y-7"}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label {...n} />
@@ -146,24 +133,11 @@ export default function EnquiryForm() {
         </label>
       </div>
 
-      {status === "error" && serverError && (
-        <div role="alert" className="border border-[#ff9b9b]/50 px-4 py-3 text-sm text-[#ffd0d0]">
-          {serverError}{" "}
-          <a className="underline underline-offset-2" href={whatsappUrl("Hi, I’d like to discuss a project.")} target="_blank" rel="noopener noreferrer">
-            WhatsApp us
-          </a>{" "}
-          or{" "}
-          <a className="underline underline-offset-2" href={`mailto:${SITE.email}`}>
-            email us
-          </a>
-          .
-        </div>
-      )}
-
-      <button type="submit" disabled={status === "submitting"} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
-        {status === "submitting" ? "Sending…" : <>Send enquiry <span aria-hidden="true" className="arrow">→</span></>}
+      <button type="submit" className="btn-primary w-full sm:w-auto">
+        Send on WhatsApp <span aria-hidden="true" className="arrow">→</span>
       </button>
-      <p className="text-xs text-subtle">Your details are used only to respond to this enquiry.</p>
+      <p className="text-xs text-subtle">This opens WhatsApp with your details filled in. Press send there to reach us.</p>
     </form>
+    </>
   );
 }
